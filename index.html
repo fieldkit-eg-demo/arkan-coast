@@ -131,7 +131,7 @@ footer{text-align:center;font-size:14px;color:#556;padding:0 14px 30px}
     try{
       fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(go,go);
     }catch(e){go()}
-    setTimeout(go,2500);
+    setTimeout(go,7000);
   });
 })();
 </script>
