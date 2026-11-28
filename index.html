@@ -123,13 +123,13 @@ footer{text-align:center;font-size:14px;color:#556;padding:0 14px 30px}
     if(name.length<2){err.textContent='من فضلك اكتب اسمك.';f.name.focus();return}
     if(phone.replace(/\D/g,'').length<8){err.textContent='من فضلك اكتب رقم موبايل صحيح.';f.phone.focus();return}
     err.textContent='';busy=true;btn.disabled=true;btn.textContent='جاري التحويل إلى واتساب...';
-    var d={name:name,phone:phone,unit:val('unit'),floor:val('floor'),call_time:val('time'),_subject:'عميل جديد - أركان كوست',_template:'table',_captcha:'false',_honey:f._honey.value,page:location.href};
+    var d={name:name,phone:phone,unit:val('unit'),floor:val('floor'),call_time:val('time'),access_key:'2d3adc26-a345-4bfb-9c87-40cf988e7f40',subject:'عميل جديد - أركان كوست',from_name:'أركان كوست',botcheck:f._honey.value,page:location.href};
     var msg='السلام عليكم، أنا '+name+'. مهتم بمشروع أركان كوست.\nنوع الوحدة: '+d.unit+'\nالدور المفضل: '+d.floor+'\nأنسب وقت للاتصال: '+d.call_time+'\nرقمي: '+phone;
     var url=base+'?text='+encodeURIComponent(msg);
     var gone=false;
     function go(){if(gone)return;gone=true;window.location.href=url}
     try{
-      fetch('https://formsubmit.co/ajax/ahlamserfate19999@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(go,go);
+      fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(go,go);
     }catch(e){go()}
     setTimeout(go,2500);
   });
